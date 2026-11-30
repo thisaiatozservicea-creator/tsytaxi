@@ -192,6 +192,18 @@ main{min-height:calc(100svh - 98px);display:grid;place-items:center;padding:18px
  .logout-btn{height:44px;font-size:13px}
 }
 
+
+/* Compact minimum-fare information popup */
+.short-fare-modal{position:fixed;inset:0;z-index:3500;background:rgba(0,0,0,.48);display:none;align-items:center;justify-content:center;padding:16px}
+.short-fare-modal.open{display:flex}
+.short-fare-dialog{width:min(100%,285px);background:#fff;border-radius:17px;padding:19px 18px 16px;text-align:center;box-shadow:0 16px 45px #0003;animation:farePopupIn .18s ease-out}
+.short-fare-icon{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;margin:0 auto 9px;background:#fff4c4;color:#9a7000;font-size:20px}
+.short-fare-dialog h3{font-size:16px;line-height:1.25;margin:0 0 6px;font-weight:950}
+.short-fare-dialog p{font-size:12px;line-height:1.5;color:#666;margin:0 0 13px}
+.short-fare-dialog button{width:100%;height:39px;border:0;border-radius:10px;background:#ffc400;color:#111;font-size:12px;font-weight:950;cursor:pointer}
+@keyframes farePopupIn{from{opacity:0;transform:translateY(7px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.short-fare-dialog{animation:none}}
+
 </style>
 </head>
 
@@ -307,7 +319,7 @@ main{min-height:calc(100svh - 98px);display:grid;place-items:center;padding:18px
 
  <button class="primary" id="continueBtn" type="button" disabled>CONTINUE TO BOOKING →</button>
  <div class="status" id="statusBox" aria-live="polite"></div>
- <p class="hint">Fare: ₹25 per km (₹0.025 per metre), calculated using the exact driving distance. Pickup and destination must each be within 50 km of Thisayanvilai, and at least one must be within 5 km.</p>
+ <p class="hint">Fare: ₹90 for the first 4 km, then ₹25 per additional km (calculated by exact driving distance). Pickup and destination must each be within 50 km of Thisayanvilai, and at least one must be within 5 km.</p>
 </section>
 </main>
 
@@ -319,6 +331,16 @@ main{min-height:calc(100svh - 98px);display:grid;place-items:center;padding:18px
   <h2 id="modalTitle">Service not available</h2>
   <p id="modalMessage">This location is outside our service radius.</p>
   <button type="button" id="closeModal">OK, GOT IT</button>
+ </div>
+</div>
+
+<!-- Small notice shown when the selected route is shorter than 4 km -->
+<div class="short-fare-modal" id="shortFareModal" role="dialog" aria-modal="true" aria-labelledby="shortFareTitle">
+ <div class="short-fare-dialog">
+  <div class="short-fare-icon" aria-hidden="true">ℹ</div>
+  <h3 id="shortFareTitle">Minimum fare applies</h3>
+  <p>For trips up to 4 km, the fixed fare is <strong>₹90</strong>. Your fare has been updated.</p>
+  <button type="button" id="shortFareOk">OK</button>
  </div>
 </div>
 
@@ -471,15 +493,24 @@ loadUserFromFirestore();
 ========================================= */
 const SERVICE_CENTER={name:"Thisayanvilai",lat:8.33611,lon:77.86444};
 const SERVICE_RADIUS_KM=50;
+
+// TSY TAXI fare: ₹90 covers the first 4 km.
+// Beyond 4 km, charge the existing rate of ₹25 for each additional km,
+// calculated proportionally by metre.
+const BASE_FARE_KM=4;
+const BASE_FARE=90;
 const RATE_PER_KM=25;
 const RATE_PER_METRE=RATE_PER_KM/1000;
+
 function getRateForDistance(distanceKm){
-  return RATE_PER_KM;
+  return distanceKm<=BASE_FARE_KM ? BASE_FARE : RATE_PER_KM;
 }
 function calculateFare(distanceMeters){
   if(!Number.isFinite(distanceMeters)||distanceMeters<0)return 0;
-  // Charge proportionally for every metre: 1,000 m = ₹25; 500 m = ₹12.5;
-  return Math.round(distanceMeters*RATE_PER_METRE*100)/100;
+  if(distanceMeters<=BASE_FARE_KM*1000)return BASE_FARE;
+  const extraMeters=distanceMeters-(BASE_FARE_KM*1000);
+  const fare=BASE_FARE+(extraMeters*RATE_PER_METRE);
+  return Math.round(fare*100)/100;
 }
 const NEAR_CENTRE_KM=5;
 
@@ -621,7 +652,23 @@ const pickupInput=$("pickupInput"),destinationInput=$("destinationInput");
 const pickupSuggestions=$("pickupSuggestions"),destinationSuggestions=$("destinationSuggestions");
 const statusBox=$("statusBox"),continueBtn=$("continueBtn");
 const fareValue=$("fareValue"),fareMeta=$("fareMeta"),distanceValue=$("distanceValue");
+const fareRateLabel=$("fareRateLabel");
 const mapStatus=$("mapStatus"),gpsBtn=$("gpsBtn");
+const shortFareModal=$("shortFareModal");
+
+function showShortFareNotice(){
+  shortFareModal.classList.add("open");
+}
+function closeShortFareNotice(){
+  shortFareModal.classList.remove("open");
+}
+$("shortFareOk").addEventListener("click",closeShortFareNotice);
+shortFareModal.addEventListener("click",event=>{
+  if(event.target===shortFareModal)closeShortFareNotice();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeShortFareNotice();
+});
 
 let pickup=null,destination=null;
 let routeDistanceMeters=null,routeDurationSeconds=null;
@@ -725,6 +772,7 @@ function resetFare(){
   routeDistanceMeters=null;routeDurationSeconds=null;
   fareValue.textContent="₹0.00";
   fareMeta.textContent="Enter pickup and destination";
+  if(fareRateLabel)fareRateLabel.textContent="";
   distanceValue.textContent="-- km";
   continueBtn.disabled=true;
   clearRouteMap();
@@ -1199,6 +1247,7 @@ async function calculateBoth(){
   routeDistanceMeters=null;routeDurationSeconds=null;
   fareValue.textContent="₹0.00";
   fareMeta.textContent="Calculating route...";
+  if(fareRateLabel)fareRateLabel.textContent="";
   distanceValue.textContent="-- km";
   mapStatus.textContent="Checking locations...";
 
@@ -1225,24 +1274,32 @@ async function calculateBoth(){
     routeDurationSeconds=route.duration;
 
     const km=routeDistanceMeters/1000;
-    const appliedRate=RATE_PER_KM;
     const fare=calculateFare(routeDistanceMeters);
+    const isShortTrip=routeDistanceMeters<BASE_FARE_KM*1000;
 
     drawRoute(from,to,route.geometry);
 
     fareValue.textContent="₹"+fare.toFixed(2);
     distanceValue.textContent=km.toFixed(2)+" km ("+Math.round(routeDistanceMeters).toLocaleString("en-IN")+" m)";
-    fareMeta.textContent=Math.round(routeDistanceMeters).toLocaleString("en-IN")+" metres · "+
-      formatDuration(routeDurationSeconds)+" estimated · ₹"+appliedRate+"/km (₹0.025/metre)";
+    if(isShortTrip){
+      fareMeta.textContent="Fixed minimum fare · ₹90 up to 4 km";
+      if(fareRateLabel)fareRateLabel.textContent="₹90 FIXED";
+    }else{
+      fareMeta.textContent="₹90 for first 4 km + ₹25/km thereafter · "+
+        formatDuration(routeDurationSeconds)+" estimated";
+      if(fareRateLabel)fareRateLabel.textContent="₹25 / EXTRA KM";
+    }
 
     continueBtn.disabled=false;
     showStatus("Service available! Estimated fare: ₹"+fare.toFixed(2)+".","success");
+    if(isShortTrip)showShortFareNotice();
 
   }catch(error){
     if(token!==calculationToken)return;
     routeDistanceMeters=null;routeDurationSeconds=null;
     fareValue.textContent="₹0.00";
     fareMeta.textContent="Unable to calculate fare";
+    if(fareRateLabel)fareRateLabel.textContent="";
     distanceValue.textContent="-- km";
     continueBtn.disabled=true;
     clearRouteMap();
@@ -1328,7 +1385,9 @@ continueBtn.addEventListener("click",()=>{
     distanceMeters:routeDistanceMeters,
     distanceKm:Number((routeDistanceMeters/1000).toFixed(3)),
     fare:Number(calculateFare(routeDistanceMeters).toFixed(2)),
-    ratePerKm:getRateForDistance(routeDistanceMeters/1000),
+    baseFare:BASE_FARE,
+    baseFareKm:BASE_FARE_KM,
+    ratePerKm:RATE_PER_KM,
     estimatedDurationSeconds:routeDurationSeconds,
     estimatedDuration:formatDuration(routeDurationSeconds),
     createdAt:new Date().toISOString()
@@ -1731,4 +1790,3 @@ window.initTSYGooglePlaces=function(){
 <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDMweONfNZUuUqXx3DIYgpnNBjjvWfj5z4&libraries=places&callback=initTSYGooglePlaces&language=en&region=IN"></script>
 </body>
 </html>
-
