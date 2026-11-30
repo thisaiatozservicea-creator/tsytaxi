@@ -334,12 +334,12 @@ main{min-height:calc(100svh - 98px);display:grid;place-items:center;padding:18px
  </div>
 </div>
 
-<!-- Small notice shown when the selected route is shorter than 4 km -->
+<!-- Small notice shown when the selected route is within the 2 km fixed-fare range -->
 <div class="short-fare-modal" id="shortFareModal" role="dialog" aria-modal="true" aria-labelledby="shortFareTitle">
  <div class="short-fare-dialog">
   <div class="short-fare-icon" aria-hidden="true">ℹ</div>
   <h3 id="shortFareTitle">Minimum fare applies</h3>
-  <p>For trips up to 4 km, the fixed fare is <strong>₹90</strong>. Your fare has been updated.</p>
+  <p>For trips up to 2 km, the fixed fare is <strong>₹60</strong>. Your fare has been updated.</p>
   <button type="button" id="shortFareOk">OK</button>
  </div>
 </div>
@@ -494,11 +494,10 @@ loadUserFromFirestore();
 const SERVICE_CENTER={name:"Thisayanvilai",lat:8.33611,lon:77.86444};
 const SERVICE_RADIUS_KM=50;
 
-// TSY TAXI fare: ₹90 covers the first 4 km.
-// Beyond 4 km, charge the existing rate of ₹25 for each additional km,
-// calculated proportionally by metre.
-const BASE_FARE_KM=4;
-const BASE_FARE=90;
+// TSY TAXI fare: ₹60 fixed for the first 2 km.
+// Beyond 2 km, charge ₹25 per additional km, calculated proportionally by metre.
+const BASE_FARE_KM=2;
+const BASE_FARE=60;
 const RATE_PER_KM=25;
 const RATE_PER_METRE=RATE_PER_KM/1000;
 
@@ -1100,7 +1099,6 @@ function startAutocomplete(which){
 /* =========================================
    INPUT EVENTS
 ========================================= */
-let googlePlacesReady=false;
 pickupInput.addEventListener("input",()=>{
   pickup=null;resetFare();
   startAutocomplete("pickup");
@@ -1282,10 +1280,10 @@ async function calculateBoth(){
     fareValue.textContent="₹"+fare.toFixed(2);
     distanceValue.textContent=km.toFixed(2)+" km ("+Math.round(routeDistanceMeters).toLocaleString("en-IN")+" m)";
     if(isShortTrip){
-      fareMeta.textContent="Fixed minimum fare · ₹90 up to 4 km";
-      if(fareRateLabel)fareRateLabel.textContent="₹90 FIXED";
+      fareMeta.textContent="Fixed fare · ₹60 up to 2 km";
+      if(fareRateLabel)fareRateLabel.textContent="₹60 FIXED";
     }else{
-      fareMeta.textContent="₹90 for first 4 km + ₹25/km thereafter · "+
+      fareMeta.textContent="₹60 for first 2 km + ₹25/km thereafter · "+
         formatDuration(routeDurationSeconds)+" estimated";
       if(fareRateLabel)fareRateLabel.textContent="₹25 / EXTRA KM";
     }
@@ -1713,64 +1711,6 @@ function safeErrorText(value){
   }[char]));
 }
 
-/* =========================================
-   GOOGLE MAPS PLACES AUTOCOMPLETE
-   Google suggestions include addresses, streets, shops,
-   businesses, villages and landmarks. All chosen results
-   are checked against the exact 50 km service radius.
-========================================= */
-window.initTSYGooglePlaces=function(){
-  try{
-    if(!window.google||!google.maps||!google.maps.places||!google.maps.places.Autocomplete){
-      console.error("Google Places library did not load.");
-      return;
-    }
-    const sw=new google.maps.LatLng(BOX.minLat,BOX.minLon);
-    const ne=new google.maps.LatLng(BOX.maxLat,BOX.maxLon);
-    const bounds=new google.maps.LatLngBounds(sw,ne);
-    const options={
-      bounds,
-      strictBounds:true,
-      componentRestrictions:{country:"in"},
-      fields:["formatted_address","geometry","name","place_id","types"]
-    };
-
-    function attachGoogleAutocomplete(input,which){
-      const autocomplete=new google.maps.places.Autocomplete(input,options);
-      autocomplete.addListener("place_changed",()=>{
-        const place=autocomplete.getPlace();
-        if(!place||!place.geometry||!place.geometry.location){
-          showStatus("Please choose a suggested Google Maps place with a valid map location.","error");
-          return;
-        }
-        const loc=place.geometry.location;
-        const lat=loc.lat(),lon=loc.lng();
-        const area=place.name||((place.formatted_address||"").split(",")[0])||"Selected place";
-        const location={
-          area,
-          displayName:place.formatted_address||area,
-          lat,lon,
-          placeId:place.place_id||"",
-          types:Array.isArray(place.types)?place.types:[],
-          method:"google-places"
-        };
-        selectLocation(which,location);
-      });
-      autocomplete.setOptions({bounds,strictBounds:true});
-      return autocomplete;
-    }
-
-    window.tsyGoogleAutocomplete={
-      pickup:attachGoogleAutocomplete(pickupInput,"pickup"),
-      destination:attachGoogleAutocomplete(destinationInput,"destination")
-    };
-    googlePlacesReady=true;
-    console.log("✓ Google Places enabled; TSY TAXI saved landmarks and local search remain enabled");
-  }catch(error){
-    console.error("Google Places initialization failed:",error);
-    showStatus("Google Maps suggestions could not start. Please refresh and try again.","error");
-  }
-};
 </script>
 
 <script>
@@ -1787,6 +1727,5 @@ window.initTSYGooglePlaces=function(){
 })();
 </script>
 
-<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDMweONfNZUuUqXx3DIYgpnNBjjvWfj5z4&libraries=places&callback=initTSYGooglePlaces&language=en&region=IN"></script>
 </body>
 </html>
