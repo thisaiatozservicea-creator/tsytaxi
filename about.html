@@ -1,0 +1,1360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About TSY TAXI | Online Auto Booking in Thisayanvilai</title>
+
+<meta name="description" content="Discover TSY TAXI, your online auto booking service in Thisayanvilai. Learn how to book an auto online, how our booking system works and how to join as an auto partner.">
+
+<meta name="keywords" content="About TSY TAXI, online auto booking Thisayanvilai, how to book auto online, auto service Thisayanvilai, TSY Taxi auto partner, local auto booking">
+
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101010">
+
+<link rel="canonical" href="https://tsytaxi.vercel.app/about.html">
+<link rel="icon" href="logo.jpeg" type="image/jpeg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="About TSY TAXI | Your Ride. Your Way.">
+<meta property="og:description" content="Learn about TSY TAXI, our online auto booking process and our auto partner network in Thisayanvilai.">
+<meta property="og:url" content="https://tsytaxi.vercel.app/about.html">
+<meta property="og:image" content="https://tsytaxi.vercel.app/logo.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About TSY TAXI",
+  "url": "https://tsytaxi.vercel.app/about.html",
+  "description": "Learn about TSY TAXI, an online auto booking service in Thisayanvilai.",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "TSY TAXI",
+    "url": "https://tsytaxi.vercel.app/",
+    "logo": "https://tsytaxi.vercel.app/logo.jpeg",
+    "email": "tsytaxisupport@gmail.com",
+    "telephone": "+917639396869",
+    "sameAs": [
+      "https://www.instagram.com/tsytaxi.in/"
+    ]
+  }
+}
+</script>
+
+<style>
+:root {
+  --yellow: #ffc400;
+  --black: #101010;
+  --dark: #191919;
+  --white: #fff;
+  --grey: #777;
+  --light: #f7f7f7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+  background: var(--black);
+  min-height: 75px;
+  padding: 10px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 18px rgba(0,0,0,.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--yellow);
+  padding: 2px;
+  background: #fff;
+}
+
+.brand-name {
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.brand-name span {
+  color: var(--yellow);
+}
+
+.brand-tag {
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  margin-top: 3px;
+}
+
+.back-btn {
+  color: white;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 11px 18px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .25s;
+}
+
+.back-btn:hover {
+  color: #111;
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #f7f7f7;
+  text-align: center;
+  padding: 85px 20px 90px;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,196,0,.12);
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero::before {
+  width: 260px;
+  height: 260px;
+  top: -130px;
+  right: -75px;
+}
+
+.hero::after {
+  width: 190px;
+  height: 190px;
+  bottom: -110px;
+  left: -65px;
+  animation-direction: reverse;
+}
+
+.hero-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  background: #fff1b8;
+  border: 1px solid #efd16c;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  animation: fadeUp .8s ease both;
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(37px,6vw,62px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  font-weight: 900;
+  animation: fadeUp 1s ease both;
+}
+
+.hero h1 span {
+  color: #d49f00;
+}
+
+.hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: 20px auto 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.9;
+  animation: fadeUp 1.2s ease both;
+}
+
+.hero-line {
+  position: relative;
+  z-index: 1;
+  width: 65px;
+  height: 5px;
+  background: var(--yellow);
+  border-radius: 10px;
+  margin: 27px auto 0;
+  animation: grow 1.5s ease both;
+}
+
+/* COMMON */
+
+.section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-label {
+  color: #a57b00;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  font-size: clamp(26px,4vw,37px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.section-heading h2 span {
+  color: #d49f00;
+}
+
+.section-heading p {
+  max-width: 630px;
+  margin: 13px auto 0;
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* INTRO */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.intro-text h2 {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.intro-text h2 span {
+  color: #c79600;
+}
+
+.intro-text p {
+  color: #666;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 14px;
+}
+
+.intro-highlight {
+  background: #fff8df;
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 12px 12px 0;
+  padding: 18px;
+  margin-top: 20px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+
+.intro-visual {
+  min-height: 300px;
+  background: #111;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-visual::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,196,0,.35);
+}
+
+.intro-visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+}
+
+/* VALUES */
+
+.values-section {
+  background: #f7f7f7;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.value-card {
+  background: white;
+  padding: 27px 22px;
+  border: 1px solid #eee;
+  border-radius: 17px;
+  transition: .3s;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--yellow);
+  box-shadow: 0 12px 30px rgba(0,0,0,.06);
+}
+
+.value-icon {
+  width: 53px;
+  height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff2c5;
+  border-radius: 15px;
+  font-size: 24px;
+  margin-bottom: 19px;
+}
+
+.value-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-weight: 900;
+}
+
+.value-card p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* HOW TO BOOK */
+
+.booking-steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.step-card {
+  border: 1px solid #eee;
+  background: white;
+  border-radius: 17px;
+  padding: 25px 18px;
+  position: relative;
+  transition: .3s;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--yellow);
+}
+
+.step-number {
+  width: 38px;
+  height: 38px;
+  background: var(--yellow);
+  color: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 19px;
+}
+
+.step-card h3 {
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.step-card p {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.8;
+}
+
+/* SYSTEM */
+
+.system-section {
+  background: #101010;
+  color: white;
+}
+
+.system-section .section-heading p {
+  color: #aaa;
+}
+
+.system-section .section-label {
+  color: var(--yellow);
+}
+
+.system-section .section-heading h2 span {
+  color: var(--yellow);
+}
+
+.system-flow {
+  max-width: 750px;
+  margin: auto;
+  display: grid;
+  gap: 13px;
+}
+
+.flow-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.flow-item:hover {
+  border-color: var(--yellow);
+  transform: translateX(5px);
+}
+
+.flow-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,196,0,.14);
+  border-radius: 13px;
+  font-size: 22px;
+}
+
+.flow-text h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.flow-text p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.flow-arrow {
+  text-align: center;
+  color: var(--yellow);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+/* PARTNER */
+
+.partner-section {
+  background: #fff8df;
+  border: 1px solid #f0dfaa;
+  border-radius: 22px;
+  padding: 42px 30px;
+  text-align: center;
+}
+
+.partner-section h2 {
+  font-size: clamp(25px,4vw,36px);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.partner-section h2 span {
+  color: #bd8d00;
+}
+
+.partner-section p {
+  max-width: 620px;
+  margin: 16px auto 24px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.partner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #101010;
+  color: white;
+  padding: 16px 25px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 900;
+  transition: .25s;
+}
+
+.partner-btn:hover {
+  background: #d49f00;
+  color: #111;
+  transform: translateY(-3px);
+}
+
+/* SERVICE AREA */
+
+.area-section {
+  background: #f7f7f7;
+}
+
+.area-box {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  padding: 30px;
+  text-align: center;
+}
+
+.area-box h3 {
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+
+.area-box p {
+  max-width: 700px;
+  margin: auto;
+  color: #777;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.area-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.area-tags span {
+  background: #fff3c7;
+  color: #5f4a00;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* CTA */
+
+.final-cta {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.final-cta h2 {
+  font-size: clamp(27px,5vw,42px);
+  font-weight: 900;
+}
+
+.final-cta h2 span {
+  color: #c79500;
+}
+
+.final-cta p {
+  max-width: 550px;
+  margin: 14px auto 25px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--yellow);
+  color: #111;
+  padding: 16px 28px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 900;
+  transition: .25s;
+}
+
+.cta-btn:hover {
+  background: #111;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+  background: #101010;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.footer-brand {
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 7px;
+}
+
+.footer-brand span {
+  color: var(--yellow);
+}
+
+footer p {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 22px 0;
+  font-size: 12px;
+  color: #ddd;
+}
+
+.footer-links a:hover {
+  color: var(--yellow);
+}
+
+.copyright {
+  border-top: 1px solid #292929;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  font-size: 24px;
+  z-index: 99;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes grow {
+  from { width: 0; }
+  to { width: 65px; }
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .brand img {
+    width: 43px;
+    height: 43px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .back-btn {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 65px 17px 75px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px,9vw,45px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .intro-text h2 {
+    font-size: 26px;
+  }
+
+  .intro-visual {
+    min-height: 220px;
+  }
+
+  .intro-visual img {
+    max-height: 190px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-steps {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .step-card {
+    padding: 20px 15px;
+  }
+
+  .flow-item {
+    padding: 16px 13px;
+    gap: 13px;
+  }
+
+  .flow-text p {
+    font-size: 11px;
+  }
+
+  .partner-section {
+    padding: 32px 18px;
+  }
+
+  .area-box {
+    padding: 23px 16px;
+  }
+
+  .area-tags {
+    gap: 8px;
+  }
+
+  .area-tags span {
+    padding: 9px 12px;
+  }
+
+}
+
+@media(max-width:380px) {
+  .booking-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+  <a href="index.html" class="brand">
+
+    <img src="logo.jpeg" alt="TSY TAXI Logo">
+
+    <div>
+      <div class="brand-name">TSY <span>TAXI</span></div>
+      <div class="brand-tag">YOUR RIDE. YOUR WAY.</div>
+    </div>
+
+  </a>
+
+  <a href="javascript:void(0)" class="back-btn" onclick="goBack()">
+    ← Back
+  </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <div class="hero-label">GET TO KNOW US</div>
+
+  <h1>
+    Moving People.<br>
+    <span>Connecting Places.</span>
+  </h1>
+
+  <p>
+    Discover TSY TAXI — your online auto booking service
+    designed to make everyday local travel easier,
+    more convenient and accessible around Thisayanvilai.
+  </p>
+
+  <div class="hero-line"></div>
+
+</header>
+
+
+<!-- ABOUT INTRO -->
+
+<section class="section">
+
+  <div class="container intro-grid">
+
+    <div class="intro-text">
+
+      <div class="section-label">WHO WE ARE</div>
+
+      <h2>
+        Welcome to <span>TSY TAXI</span>
+      </h2>
+
+      <p>
+        TSY TAXI is an online auto booking service based
+        around Thisayanvilai, Tamil Nadu. Our goal is to
+        make local auto travel simpler by connecting
+        customers with auto partners through an easy-to-use
+        online booking platform.
+      </p>
+
+      <p>
+        Instead of spending time searching for an available
+        auto, customers can use our website to enter their
+        pickup and destination locations and submit a ride
+        request online.
+      </p>
+
+      <p>
+        Our platform is designed to make the booking process
+        convenient for both customers and auto partners,
+        helping bring local auto services into a more
+        accessible digital experience.
+      </p>
+
+      <div class="intro-highlight">
+        Our promise is simple: make local auto booking
+        easier, more convenient and accessible for everyone
+        we serve.
+      </div>
+
+    </div>
+
+    <div class="intro-visual">
+
+      <img
+        src="auto-partner.png"
+        alt="Yellow auto rickshaw representing TSY TAXI"
+        onerror="this.style.display='none'">
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MISSION AND VALUES -->
+
+<section class="section values-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="section-label">WHAT MATTERS TO US</div>
+
+      <h2>Our Mission & <span>Values</span></h2>
+
+      <p>
+        We focus on making local auto booking straightforward
+        for customers and creating useful opportunities
+        for auto partners.
+      </p>
+
+    </div>
+
+    <div class="values-grid">
+
+      <article class="value-card">
+        <div class="value-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>
+          To simplify local auto booking through a convenient
+          online platform that connects customers and auto
+          partners.
+        </p>
+      </article>
+
+      <article class="value-card">
+        <div class="value-icon">🤝</div>
+        <h3>Our Approach</h3>
+        <p>
+          To create a simple booking experience with clear
+          pickup and destination details and a convenient
+          way to request an auto.
+        </p>
+      </article>
+
+      <article class="value-card">
+        <div class="value-icon">🌟</div>
+        <h3>Our Commitment</h3>
+        <p>
+          To keep improving our service, support our local
+          travel community and provide a user-friendly
+          booking experience.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HOW TO BOOK -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="section-label">SIMPLE ONLINE BOOKING</div>
+
+      <h2>How to <span>Book an Auto</span></h2>
+
+      <p>
+        Booking your auto through the TSY TAXI website
+        is simple. Follow these steps to submit your
+        ride request.
+      </p>
+
+    </div>
+
+    <div class="booking-steps">
+
+      <article class="step-card">
+        <div class="step-number">01</div>
+        <h3>Open TSY TAXI</h3>
+        <p>
+          Visit our website and open the online auto
+          booking page.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <div class="step-number">02</div>
+        <h3>Enter Locations</h3>
+        <p>
+          Select your pickup location and enter your
+          destination.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <div class="step-number">03</div>
+        <h3>Check Your Fare</h3>
+        <p>
+          Review the displayed estimated fare and
+          your trip details.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <div class="step-number">04</div>
+        <h3>Submit Booking</h3>
+        <p>
+          Sign in if required and submit your auto
+          booking request.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HOW SYSTEM WORKS -->
+
+<section class="section system-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="section-label">BEHIND YOUR BOOKING</div>
+
+      <h2>How Our <span>System Works</span></h2>
+
+      <p>
+        TSY TAXI uses a digital booking process to help
+        manage ride requests between customers, the
+        administration team and registered auto partners.
+      </p>
+
+    </div>
+
+    <div class="system-flow">
+
+      <div class="flow-item">
+
+        <div class="flow-icon">📱</div>
+
+        <div class="flow-text">
+          <h3>1. Customer Requests a Ride</h3>
+          <p>
+            The customer enters pickup and destination
+            details and submits a booking through our website.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-item">
+
+        <div class="flow-icon">🗂️</div>
+
+        <div class="flow-text">
+          <h3>2. Booking Is Received</h3>
+          <p>
+            The booking request is received by the TSY TAXI
+            booking management system for review and handling.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-item">
+
+        <div class="flow-icon">🛺</div>
+
+        <div class="flow-text">
+          <h3>3. Auto Partner Assignment</h3>
+          <p>
+            The administration team can assign the booking
+            to an available auto partner.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-item">
+
+        <div class="flow-icon">📍</div>
+
+        <div class="flow-text">
+          <h3>4. Ride Progress</h3>
+          <p>
+            Once assigned, the partner can manage the trip
+            through the partner dashboard and update its status.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-item">
+
+        <div class="flow-icon">✅</div>
+
+        <div class="flow-text">
+          <h3>5. Trip Completion</h3>
+          <p>
+            After the ride is completed, the booking status
+            can be updated in the system.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- AUTO PARTNERS -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="partner-section">
+
+      <div class="section-label">GROW WITH TSY TAXI</div>
+
+      <h2>
+        Are You an Auto Owner?<br>
+        <span>Become Our Auto Partner!</span>
+      </h2>
+
+      <p>
+        If you own an auto and want to connect with more
+        customers, contact TSY TAXI to enquire about joining
+        our auto partner network. Our platform is designed
+        to help local auto partners receive and manage
+        booking requests.
+      </p>
+
+      <a
+        href="https://wa.me/917639396869?text=Hello%20TSY%20TAXI%2C%20I%20am%20interested%20in%20joining%20as%20an%20Auto%20Partner.%20Please%20share%20the%20details."
+        target="_blank"
+        rel="noopener"
+        class="partner-btn">
+
+        🟢 ENQUIRE ABOUT PARTNER REGISTRATION
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SERVICE AREA -->
+
+<section class="section area-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="section-label">OUR LOCAL SERVICE REGION</div>
+
+      <h2>Serving <span>Thisayanvilai</span> & Nearby Areas</h2>
+
+      <p>
+        TSY TAXI is focused on local auto booking around
+        Thisayanvilai, with service eligibility based on
+        the pickup and destination locations.
+      </p>
+
+    </div>
+
+    <div class="area-box">
+
+      <h3>Our Nearby Service Areas</h3>
+
+      <p>
+        We aim to serve customers around Thisayanvilai
+        and nearby locations, including the following areas.
+        Actual booking availability depends on our service
+        area and location eligibility rules.
+      </p>
+
+      <div class="area-tags">
+        <span>Thisayanvilai</span>
+        <span>Thachanvilai</span>
+        <span>Panaivilai</span>
+        <span>Sathankulam</span>
+        <span>Valliyur</span>
+        <span>Koodankulam</span>
+        <span>Nanguneri</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+
+  <h2>
+    Your Next Ride Is <span>Just a Few Clicks Away.</span>
+  </h2>
+
+  <p>
+    Choose your pickup location, enter your destination
+    and submit your booking request through TSY TAXI.
+  </p>
+
+  <a href="booking.html" class="cta-btn">
+    BOOK YOUR AUTO NOW →
+  </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-brand">
+    TSY <span>TAXI</span>
+  </div>
+
+  <p>YOUR RIDE. YOUR WAY.</p>
+
+  <div class="footer-links">
+
+    <a href="index.html">Home</a>
+    <a href="booking.html">Book Auto</a>
+    <a href="services.html">Our Services</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+
+  </div>
+
+  <p>
+    Online Auto Booking Service in Thisayanvilai, Tamil Nadu.
+  </p>
+
+  <p>
+    Support: +91 76393 96869 |
+    tsytaxisupport@gmail.com
+  </p>
+
+  <div class="copyright">
+    <p>
+      © <span id="year"></span> TSY TAXI.
+      All Rights Reserved.
+    </p>
+  </div>
+
+</footer>
+
+
+<!-- FLOATING WHATSAPP -->
+
+<a
+  href="https://wa.me/917639396869?text=Hello%20TSY%20TAXI"
+  target="_blank"
+  rel="noopener"
+  class="whatsapp-float"
+  aria-label="Contact TSY TAXI on WhatsApp">
+
+  ◉
+
+</a>
+
+
+<script>
+
+function goBack() {
+
+  if (
+    window.history.length > 1 &&
+    document.referrer &&
+    new URL(document.referrer).origin === window.location.origin
+  ) {
+    window.history.back();
+  } else {
+    window.location.href = "index.html";
+  }
+
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
