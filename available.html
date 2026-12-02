@@ -5,14 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TSY TAXI | Available Service Areas</title>
-<meta name="description" content="Find TSY TAXI service areas around Thisaiyanvilai. Search areas, villages, roads and streets in Tamil or English. Book your auto online.">
+<title>Available Service Areas | TSY TAXI Thisayanvilai</title>
+<meta name="description" content="Check TSY TAXI available auto service areas around Thisayanvilai. Search villages, towns and streets in Tamil or English and book your auto online.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tsytaxi.vercel.app/available.html">
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
 
-<meta property="og:title" content="TSY TAXI – Available Service Areas">
-<meta property="og:description" content="Find your area, find your street and book your TSY TAXI auto.">
+<meta property="og:title" content="TSY TAXI | Available Service Areas">
+<meta property="og:description" content="Find your area and check TSY TAXI auto service availability around Thisayanvilai.">
 <meta property="og:url" content="https://tsytaxi.vercel.app/available.html">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://tsytaxi.vercel.app/logo.jpeg">
+<meta name="theme-color" content="#111111">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,15 +24,13 @@
 
 <style>
 :root {
-  --yellow: #ffd21f;
-  --yellow-light: #fff3b0;
-  --black: #101010;
-  --dark: #191919;
-  --white: #ffffff;
+  --yellow: #ffc400;
+  --yellow-light: #fff5cf;
+  --black: #111111;
   --grey: #777777;
-  --bg: #f5f5f2;
+  --bg: #f7f7f5;
   --border: #eaeaea;
-  --green: #159447;
+  --white: #ffffff;
 }
 
 * {
@@ -51,7 +53,7 @@ button, input {
   font: inherit;
 }
 
-/* HEADER */
+/* NAVBAR */
 
 .header {
   background: var(--black);
@@ -59,24 +61,28 @@ button, input {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 20px #0002;
+  box-shadow: 0 3px 16px #0002;
 }
 
 .nav {
-  max-width: 1200px;
+  max-width: 1100px;
+  min-height: 68px;
+  padding: 9px 20px;
   margin: auto;
-  min-height: 76px;
-  padding: 10px 22px;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 11px;
 }
 
 .logo {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  border-radius: 10px;
+  width: 43px;
+  height: 43px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--yellow);
+  padding: 2px;
+  background: white;
+  display: block;
 }
 
 .brand {
@@ -85,15 +91,19 @@ button, input {
 
 .brand strong {
   display: block;
-  font-size: 21px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 900;
   letter-spacing: .5px;
 }
 
-.brand small {
+.brand strong span {
   color: var(--yellow);
-  font-size: 10px;
-  letter-spacing: 3px;
+}
+
+.brand small {
+  color: #c9c9c9;
+  font-size: 9px;
+  letter-spacing: 2px;
   font-weight: 700;
 }
 
@@ -101,13 +111,13 @@ button, input {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 22px;
 }
 
 .nav-links a {
   text-decoration: none;
   color: white;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   transition: .2s;
 }
@@ -123,71 +133,72 @@ button, input {
   background: var(--yellow);
   color: var(--black) !important;
   text-decoration: none;
-  border: none;
-  border-radius: 10px;
-  padding: 13px 20px;
-  font-weight: 800;
-  cursor: pointer;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-size: 12px !important;
+  font-weight: 900 !important;
   transition: .25s;
 }
 
 .book-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 7px 20px #ffd21f55;
+  box-shadow: 0 5px 15px #ffc40040;
 }
 
-/* HERO */
+/* COMPACT HERO */
 
 .hero {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 85% 20%, #ffd21f25, transparent 30%),
-    radial-gradient(circle at 10% 100%, #ffd21f18, transparent 30%),
-    var(--black);
+    radial-gradient(circle at 85% 20%, #ffc40020, transparent 30%),
+    linear-gradient(130deg, #111111, #202020);
   color: white;
-  padding: 75px 20px 100px;
+  padding: 48px 18px 66px;
   text-align: center;
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  width: 300px;
-  height: 300px;
-  border: 1px solid #ffd21f20;
+  width: 230px;
+  height: 230px;
+  border: 1px solid #ffc40020;
   border-radius: 50%;
-  top: -180px;
+  top: -160px;
   right: 8%;
-  box-shadow: 0 0 0 35px #ffd21f08,
-              0 0 0 70px #ffd21f06;
+  box-shadow: 0 0 0 30px #ffc40008,
+              0 0 0 60px #ffc40006;
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 800px;
+  max-width: 700px;
   margin: auto;
+  animation: fadeUp .7s ease both;
 }
 
 .tag {
   display: inline-block;
-  background: #ffd21f18;
-  border: 1px solid #ffd21f65;
+  background: #ffc40018;
+  border: 1px solid #ffc40060;
   color: var(--yellow);
-  padding: 8px 15px;
+  padding: 7px 13px;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  margin-bottom: 23px;
+  letter-spacing: 1.4px;
+  margin-bottom: 15px;
 }
 
 .hero h1 {
-  font-size: clamp(34px, 6vw, 62px);
-  line-height: 1.12;
-  font-weight: 800;
-  margin-bottom: 18px;
+  font-family: "Outfit", "DM Sans", sans-serif;
+  font-size: clamp(29px, 5vw, 46px);
+  line-height: 1.13;
+  font-weight: 900;
+  margin-bottom: 12px;
+  letter-spacing: -.8px;
 }
 
 .hero h1 span {
@@ -195,28 +206,28 @@ button, input {
 }
 
 .hero-description {
-  max-width: 590px;
+  max-width: 540px;
   margin: auto;
-  color: #c9c9c9;
-  line-height: 1.8;
-  font-size: 15px;
+  color: #c7c7c7;
+  line-height: 1.7;
+  font-size: 13px;
 }
 
 .hero-actions {
-  margin-top: 27px;
+  margin-top: 20px;
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .outline-btn {
-  border: 1px solid #ffffff65;
+  border: 1px solid #ffffff55;
   color: white;
-  padding: 13px 20px;
-  border-radius: 10px;
+  padding: 10px 17px;
+  border-radius: 8px;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
   transition: .2s;
 }
@@ -229,27 +240,33 @@ button, input {
 /* SEARCH */
 
 .search-section {
-  max-width: 850px;
-  margin: -38px auto 0;
-  padding: 0 18px;
+  max-width: 760px;
+  margin: -29px auto 0;
+  padding: 0 16px;
   position: relative;
   z-index: 5;
 }
 
 .search-box {
   background: white;
-  border: 2px solid var(--yellow);
-  border-radius: 18px;
-  padding: 9px;
+  border: 1.5px solid var(--yellow);
+  border-radius: 13px;
+  padding: 6px 9px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  box-shadow: 0 15px 40px #00000018;
+  gap: 8px;
+  box-shadow: 0 9px 28px #00000012;
+  transition: .2s;
+}
+
+.search-box:focus-within {
+  box-shadow: 0 8px 28px #ffc40030;
 }
 
 .search-icon {
-  font-size: 23px;
-  padding-left: 12px;
+  font-size: 21px;
+  padding-left: 8px;
+  color: #777;
 }
 
 .search-box input {
@@ -257,8 +274,8 @@ button, input {
   min-width: 0;
   border: none;
   outline: none;
-  padding: 15px 5px;
-  font-size: 16px;
+  padding: 12px 3px;
+  font-size: 14px;
   color: var(--black);
   background: transparent;
 }
@@ -271,39 +288,39 @@ button, input {
   display: none;
   border: none;
   background: #eeeeee;
-  width: 38px;
-  height: 38px;
+  width: 33px;
+  height: 33px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 17px;
+  font-size: 15px;
 }
 
 .search-label {
   text-align: center;
-  color: #777;
-  font-size: 12px;
-  margin-top: 13px;
+  color: #888;
+  font-size: 11px;
+  margin-top: 10px;
 }
 
-/* SUGGESTIONS */
+/* SEARCH SUGGESTIONS */
 
 .suggestions {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
-  left: 18px;
-  right: 18px;
-  max-height: 330px;
+  top: calc(100% + 5px);
+  left: 16px;
+  right: 16px;
+  max-height: 280px;
   overflow-y: auto;
   background: white;
-  border-radius: 14px;
-  box-shadow: 0 12px 35px #0002;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px #0002;
   border: 1px solid var(--border);
   z-index: 20;
 }
 
 .suggestion {
-  padding: 14px 17px;
+  padding: 12px 15px;
   cursor: pointer;
   border-bottom: 1px solid #f0f0f0;
   transition: .2s;
@@ -314,112 +331,80 @@ button, input {
 }
 
 .suggestion:hover {
-  background: #fff9dc;
+  background: #fff9df;
 }
 
 .suggestion strong {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .suggestion small {
   display: block;
   color: #888;
-  font-size: 12px;
+  font-size: 11px;
   margin-top: 4px;
 }
 
-/* MAIN */
+/* AREA LIST */
 
 .main {
-  max-width: 1160px;
-  margin: 65px auto;
-  padding: 0 20px;
+  max-width: 1050px;
+  margin: 46px auto 55px;
+  padding: 0 18px;
 }
 
 .section-heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
 }
 
 .section-heading .mini {
   color: #a17b00;
   font-weight: 800;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  margin-bottom: 7px;
 }
 
 .section-heading h2 {
-  font-size: clamp(25px, 4vw, 36px);
-  font-weight: 800;
+  font-size: clamp(23px, 4vw, 30px);
+  font-weight: 900;
 }
 
 .section-heading p {
-  color: #777;
-  margin-top: 9px;
-  font-size: 14px;
-}
-
-/* STATS */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.stat {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 20px 12px;
-  text-align: center;
-  box-shadow: 0 3px 12px #00000005;
-}
-
-.stat-icon {
-  font-size: 23px;
-  margin-bottom: 8px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 25px;
-  font-weight: 800;
-}
-
-.stat span {
-  display: block;
   color: #888;
+  margin-top: 7px;
   font-size: 12px;
-  margin-top: 4px;
+  line-height: 1.6;
 }
 
-/* FILTER BAR */
+/* FILTER */
 
 .filter-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 10px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
 .result-count {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12px;
+  color: #555;
 }
 
 .filter-select {
   border: 1px solid #ddd;
-  border-radius: 9px;
-  padding: 10px 13px;
+  border-radius: 8px;
+  padding: 9px 11px;
   background: white;
   outline: none;
   color: #444;
+  font-size: 11px;
 }
 
 /* AREA CARDS */
@@ -427,33 +412,33 @@ button, input {
 .area-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 13px;
   align-items: start;
 }
 
 .area-card {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform .25s, box-shadow .25s, border-color .25s;
-  animation: appear .4s ease both;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  animation: appear .35s ease both;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(9px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .area-card:hover {
-  transform: translateY(-4px);
-  border-color: #f0d36b;
-  box-shadow: 0 12px 25px #0000000c;
+  transform: translateY(-2px);
+  border-color: #efd36d;
+  box-shadow: 0 7px 18px #0000000a;
 }
 
 .area-card.open {
   border-color: var(--yellow);
-  box-shadow: 0 8px 25px #0000000d;
+  box-shadow: 0 5px 18px #0000000b;
 }
 
 .area-toggle {
@@ -462,22 +447,22 @@ button, input {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 17px;
+  gap: 10px;
+  padding: 13px;
   text-align: left;
   cursor: pointer;
 }
 
 .area-number {
-  width: 38px;
-  height: 38px;
+  width: 33px;
+  height: 33px;
   flex-shrink: 0;
-  border-radius: 11px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
   background: var(--yellow-light);
-  font-weight: 800;
-  font-size: 13px;
+  font-weight: 900;
+  font-size: 11px;
 }
 
 .area-name {
@@ -487,23 +472,23 @@ button, input {
 
 .area-name strong {
   display: block;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
   overflow-wrap: anywhere;
 }
 
 .area-name small {
   display: block;
-  color: #888;
-  font-size: 12px;
-  margin-top: 4px;
+  color: #999;
+  font-size: 11px;
+  margin-top: 3px;
   overflow-wrap: anywhere;
 }
 
 .area-arrow {
-  font-size: 18px;
+  font-size: 17px;
   color: #999;
-  transition: transform .25s;
+  transition: transform .2s;
 }
 
 .area-card.open .area-arrow {
@@ -512,7 +497,7 @@ button, input {
 }
 
 .area-info {
-  padding: 0 17px 16px;
+  padding: 0 13px 13px;
   display: none;
 }
 
@@ -524,13 +509,13 @@ button, input {
 .area-divider {
   height: 1px;
   background: #eee;
-  margin-bottom: 13px;
+  margin-bottom: 11px;
 }
 
 .street-heading {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .street-list {
@@ -538,9 +523,9 @@ button, input {
 }
 
 .street-list li {
-  padding: 8px 0;
+  padding: 7px 0;
   border-bottom: 1px dashed #eee;
-  font-size: 13px;
+  font-size: 12px;
   color: #555;
   line-height: 1.5;
 }
@@ -553,28 +538,28 @@ button, input {
   content: "•";
   color: #c69a00;
   font-weight: 900;
-  margin-right: 8px;
+  margin-right: 7px;
 }
 
 .no-streets {
   background: #fafafa;
-  padding: 12px;
-  border-radius: 9px;
-  font-size: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 11px;
   color: #888;
   line-height: 1.6;
 }
 
 .area-book {
   display: inline-block;
-  margin-top: 13px;
-  padding: 10px 15px;
+  margin-top: 11px;
+  padding: 9px 13px;
   background: var(--yellow);
-  border-radius: 8px;
+  border-radius: 7px;
   color: var(--black);
   text-decoration: none;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 900;
 }
 
 /* EMPTY */
@@ -582,52 +567,26 @@ button, input {
 .empty {
   grid-column: 1/-1;
   background: white;
-  border-radius: 15px;
-  padding: 45px 20px;
+  border-radius: 13px;
+  padding: 35px 18px;
   text-align: center;
   border: 1px solid var(--border);
 }
 
 .empty div {
-  font-size: 35px;
-  margin-bottom: 12px;
+  font-size: 29px;
+  margin-bottom: 9px;
 }
 
 .empty h3 {
-  margin-bottom: 8px;
+  margin-bottom: 7px;
+  font-size: 16px;
 }
 
 .empty p {
   color: #888;
-  font-size: 13px;
-}
-
-/* CTA */
-
-.cta {
-  background: var(--black);
-  color: white;
-  border-radius: 20px;
-  padding: 35px 25px;
-  text-align: center;
-  margin-top: 55px;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta h2 {
-  font-size: clamp(23px, 4vw, 32px);
-  margin-bottom: 10px;
-}
-
-.cta h2 span {
-  color: var(--yellow);
-}
-
-.cta p {
-  color: #bbb;
-  font-size: 14px;
-  margin-bottom: 20px;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 /* FOOTER */
@@ -635,16 +594,15 @@ button, input {
 .footer {
   background: var(--black);
   color: #aaa;
-  padding: 35px 20px;
+  padding: 25px 15px;
   text-align: center;
-  margin-top: 70px;
 }
 
 .footer-brand {
   color: white;
-  font-weight: 800;
-  font-size: 21px;
-  margin-bottom: 7px;
+  font-weight: 900;
+  font-size: 19px;
+  margin-bottom: 5px;
 }
 
 .footer-brand span {
@@ -652,7 +610,7 @@ button, input {
 }
 
 .footer p {
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.8;
 }
 
@@ -664,11 +622,11 @@ button, input {
 .footer-line {
   height: 1px;
   background: #333;
-  max-width: 600px;
-  margin: 20px auto;
+  max-width: 500px;
+  margin: 13px auto;
 }
 
-/* MOBILE */
+/* MOBILE BOOKING BUTTON */
 
 .mobile-book {
   display: none;
@@ -682,25 +640,26 @@ button, input {
 
 @media(max-width: 600px) {
   .nav {
-    min-height: 65px;
-    padding: 9px 14px;
+    min-height: 61px;
+    padding: 8px 13px;
   }
 
   .logo {
-    width: 40px;
-    height: 40px;
+    width: 39px;
+    height: 39px;
   }
 
   .brand strong {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .brand small {
     font-size: 8px;
+    letter-spacing: 1.5px;
   }
 
   .nav-links {
-    gap: 8px;
+    gap: 7px;
   }
 
   .nav-links a:not(.book-btn) {
@@ -708,93 +667,107 @@ button, input {
   }
 
   .nav-links .book-btn {
-    padding: 10px 12px;
-    font-size: 11px;
+    padding: 9px 11px;
+    font-size: 10px !important;
   }
 
   .hero {
-    padding: 58px 18px 80px;
+    padding: 42px 16px 58px;
   }
 
   .hero h1 {
-    font-size: 37px;
+    font-size: 34px;
   }
 
   .hero-description {
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  .tag {
+    font-size: 9px;
+    margin-bottom: 13px;
+  }
+
+  .hero-actions {
+    margin-top: 16px;
+  }
+
+  .outline-btn,
+  .hero-actions .book-btn {
+    padding: 10px 13px;
+    font-size: 11px !important;
   }
 
   .search-section {
-    margin-top: -33px;
+    margin-top: -26px;
+    padding: 0 13px;
   }
 
   .search-box {
-    border-radius: 13px;
+    border-radius: 11px;
     gap: 5px;
   }
 
   .search-box input {
-    font-size: 14px;
-    padding: 12px 2px;
+    font-size: 12px;
+    padding: 11px 2px;
   }
 
   .search-icon {
-    padding-left: 7px;
+    font-size: 19px;
+    padding-left: 5px;
+  }
+
+  .search-label {
+    font-size: 10px;
   }
 
   .main {
-    margin: 48px auto;
+    margin: 37px auto 40px;
     padding: 0 13px;
   }
 
-  .stats {
-    gap: 8px;
+  .section-heading {
+    margin-bottom: 17px;
   }
 
-  .stat {
-    padding: 14px 5px;
-  }
-
-  .stat strong {
-    font-size: 20px;
-  }
-
-  .stat span {
-    font-size: 10px;
+  .section-heading h2 {
+    font-size: 23px;
   }
 
   .area-grid {
     grid-template-columns: 1fr;
-    gap: 11px;
+    gap: 9px;
   }
 
   .area-toggle {
-    padding: 14px;
+    padding: 12px;
   }
 
   .filter-bar {
-    align-items: flex-start;
+    align-items: center;
   }
 
   .mobile-book {
     display: block;
     position: fixed;
-    bottom: 13px;
-    left: 13px;
-    right: 13px;
+    bottom: 11px;
+    left: 12px;
+    right: 12px;
     z-index: 90;
     text-align: center;
-    padding: 15px;
+    padding: 13px;
     background: var(--yellow);
     color: var(--black);
-    border-radius: 12px;
+    border-radius: 10px;
     text-decoration: none;
-    font-weight: 800;
-    box-shadow: 0 5px 25px #0003;
+    font-size: 12px;
+    font-weight: 900;
+    box-shadow: 0 5px 20px #0003;
   }
 
   .footer {
-    padding-bottom: 85px;
+    padding-bottom: 75px;
   }
 }
 
@@ -803,21 +776,46 @@ mark {
   border-radius: 3px;
   padding: 0 2px;
 }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
+<!-- NAVBAR -->
 <header class="header">
   <div class="nav">
+
     <a href="/">
-      <img class="logo" src="logo.jpeg" alt="TSY TAXI Logo"
-           onerror="this.style.display='none'">
+      <img
+        class="logo"
+        src="logo.jpeg"
+        alt="TSY TAXI Logo"
+        onerror="this.style.display='none'"
+      >
     </a>
 
     <div class="brand">
-      <strong>TSY TAXI</strong>
-      <small>THISAI TAXI</small>
+      <strong>TSY <span>TAXI</span></strong>
+      <small>YOUR RIDE. YOUR WAY.</small>
     </div>
 
     <nav class="nav-links">
@@ -825,11 +823,14 @@ mark {
       <a href="#areas">Service Areas</a>
       <a href="/#booking" class="book-btn">BOOK YOUR AUTO ↗</a>
     </nav>
+
   </div>
 </header>
 
+<!-- SMALL HERO -->
 <section class="hero">
   <div class="hero-content">
+
     <div class="tag">TSY TAXI · OUR SERVICE NETWORK</div>
 
     <h1>
@@ -847,88 +848,94 @@ mark {
       <a href="#search" class="book-btn">FIND YOUR AREA ↓</a>
       <a href="/#booking" class="outline-btn">BOOK YOUR AUTO</a>
     </div>
+
   </div>
 </section>
 
+<!-- SEARCH BAR -->
 <section class="search-section" id="search">
+
   <div class="search-box">
     <span class="search-icon">⌕</span>
+
     <input
       type="search"
       id="searchInput"
-      placeholder="Search your area or street… / ஊர் அல்லது தெரு தேடுங்கள்"
+      placeholder="Search area or street / ஊர் அல்லது தெரு தேடுங்கள்"
       autocomplete="off"
       aria-label="Search areas and streets"
     >
-    <button class="clear-btn" id="clearBtn" aria-label="Clear search">✕</button>
+
+    <button
+      class="clear-btn"
+      id="clearBtn"
+      type="button"
+      aria-label="Clear search"
+    >✕</button>
   </div>
 
   <div class="suggestions" id="suggestions"></div>
 
   <p class="search-label">
-    Search using English or Tamil · Area names · Street names · Villages
+    Search in Tamil or English · Villages · Areas · Streets
   </p>
+
 </section>
 
+<!-- AREA LIST -->
 <main class="main" id="areas">
 
   <div class="section-heading">
     <div class="mini">EXPLORE OUR COVERAGE</div>
     <h2>Available Service Areas</h2>
-    <p>Find your location and check the available street details.</p>
-  </div>
-
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-icon">📍</div>
-      <strong id="areaCount">—</strong>
-      <span>Service Areas</span>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">🛣️</div>
-      <strong id="streetCount">—</strong>
-      <span>Listed Streets</span>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">🔎</div>
-      <strong>தமிழ்</strong>
-      <span>Tamil & English Search</span>
-    </div>
+    <p>Search and select your location to view its details.</p>
   </div>
 
   <div class="filter-bar">
-    <div class="result-count" id="resultCount">Loading areas...</div>
+
+    <div class="result-count" id="resultCount">
+      Loading areas...
+    </div>
 
     <select class="filter-select" id="filterSelect" aria-label="Filter areas">
       <option value="all">All Areas</option>
       <option value="streets">Areas with Street Details</option>
       <option value="verify">Street Details to Verify</option>
     </select>
+
   </div>
 
   <div class="area-grid" id="areaGrid"></div>
 
-  <section class="cta">
-    <h2>Ready to <span>Book Your Auto?</span></h2>
-    <p>Find your location and book your trip with TSY TAXI.</p>
-    <a href="/#booking" class="book-btn">BOOK YOUR AUTO NOW ↗</a>
-  </section>
-
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
+
   <div class="footer-brand">TSY <span>TAXI</span></div>
-  <p>THISAI TAXI · Your local travel booking service</p>
+
+  <p>YOUR RIDE. YOUR WAY.</p>
+
   <div class="footer-line"></div>
-  <p>© <span id="year"></span> TSY TAXI. All rights reserved.</p>
-  <p><a href="/">Home</a> · <a href="#areas">Available Service Areas</a></p>
+
+  <p>
+    © <span id="year"></span> TSY TAXI. All rights reserved.
+  </p>
+
+  <p>
+    <a href="/">Home</a> ·
+    <a href="about.html">About Us</a> ·
+    <a href="contact.html">Contact</a>
+  </p>
+
 </footer>
 
-<a class="mobile-book" href="/#booking">🚕 BOOK YOUR AUTO NOW</a>
+<!-- MOBILE BOOKING BUTTON -->
+<a class="mobile-book" href="/#booking">
+  🛺 BOOK YOUR AUTO NOW
+</a>
 
-<!-- Keep areas-data.js in the same folder -->
+<!-- AREA DATA FILE -->
 <script src="areas-data.js"></script>
 
 <script>
@@ -946,19 +953,28 @@ const clearBtn = $("#clearBtn");
 
 $("#year").textContent = new Date().getFullYear();
 
+/* CHECK AREA DATA */
+
 if (!Array.isArray(window.TSY_AREAS)) {
   areaGrid.innerHTML = `
     <div class="empty">
       <div>⚠️</div>
       <h3>Area data could not be loaded</h3>
-      <p>Check that areas-data.js is in the same folder as available.html
-      and that it defines the TSY_AREAS array.</p>
-    </div>`;
+      <p>
+        Check that areas-data.js is in the same folder as
+        available.html and defines the TSY_AREAS array.
+      </p>
+    </div>
+  `;
+
   $("#resultCount").textContent = "Area data unavailable";
+
   throw new Error("TSY_AREAS is missing. Check areas-data.js");
 }
 
 const areas = window.TSY_AREAS;
+
+/* SAFE HTML */
 
 const escapeHTML = value =>
   String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -968,6 +984,8 @@ const escapeHTML = value =>
     '"': "&quot;",
     "'": "&#39;"
   })[character]);
+
+/* SEARCH NORMALISATION */
 
 function normalise(value) {
   return String(value ?? "")
@@ -980,28 +998,27 @@ function matches(text, query) {
   return normalise(text).includes(normalise(query));
 }
 
+/* HIGHLIGHT SEARCH */
+
 function highlight(text, query) {
   const safe = escapeHTML(text);
+
   if (!query) return safe;
 
-  const index = String(text).toLocaleLowerCase()
+  const original = String(text);
+  const index = original.toLocaleLowerCase()
     .indexOf(String(query).toLocaleLowerCase());
 
   if (index < 0) return safe;
 
-  return escapeHTML(String(text).slice(0, index)) +
+  return escapeHTML(original.slice(0, index)) +
     "<mark>" +
-    escapeHTML(String(text).slice(index, index + query.length)) +
+    escapeHTML(original.slice(index, index + query.length)) +
     "</mark>" +
-    escapeHTML(String(text).slice(index + query.length));
+    escapeHTML(original.slice(index + query.length));
 }
 
-const totalStreets = areas.reduce(
-  (total, area) => total + (area.streets || []).length, 0
-);
-
-$("#areaCount").textContent = areas.length;
-$("#streetCount").textContent = totalStreets;
+/* STREET MATCHING */
 
 function areaHasStreet(area, query) {
   return (area.streets || []).some(street =>
@@ -1012,12 +1029,15 @@ function areaHasStreet(area, query) {
   );
 }
 
+/* CREATE AREA CARD */
+
 function makeCard(area, index, query = "") {
   const streets = area.streets || [];
 
   const streetContent = streets.length
     ? `
       <div class="street-heading">📍 STREET DETAILS</div>
+
       <ul class="street-list">
         ${streets.map(street => `
           <li>
@@ -1037,9 +1057,13 @@ function makeCard(area, index, query = "") {
 
   return `
     <article class="area-card" id="area-${index}">
-      <button class="area-toggle"
-              type="button"
-              aria-expanded="false">
+
+      <button
+        class="area-toggle"
+        type="button"
+        aria-expanded="false"
+      >
+
         <span class="area-number">
           ${String(index + 1).padStart(2, "0")}
         </span>
@@ -1050,16 +1074,24 @@ function makeCard(area, index, query = "") {
         </span>
 
         <span class="area-arrow">⌄</span>
+
       </button>
 
       <div class="area-info">
         <div class="area-divider"></div>
+
         ${streetContent}
-        <a href="${BOOK_URL}" class="area-book">BOOK YOUR AUTO ↗</a>
+
+        <a href="${BOOK_URL}" class="area-book">
+          BOOK YOUR AUTO ↗
+        </a>
       </div>
+
     </article>
   `;
 }
+
+/* RENDER AREA LIST */
 
 function renderAreas(query = "") {
   const filter = filterSelect.value;
@@ -1069,10 +1101,16 @@ function renderAreas(query = "") {
     area,
     index
   })).filter(({ area }) => {
+
     const streets = area.streets || [];
 
-    if (filter === "streets" && !streets.length) return false;
-    if (filter === "verify" && streets.length) return false;
+    if (filter === "streets" && !streets.length) {
+      return false;
+    }
+
+    if (filter === "verify" && streets.length) {
+      return false;
+    }
 
     if (!key) return true;
 
@@ -1083,15 +1121,17 @@ function renderAreas(query = "") {
   });
 
   $("#resultCount").textContent = key
-    ? `${results.length} matching area${results.length === 1 ? "" : "s"}`
-    : `${results.length} service areas`;
+    ? `${results.length} matching location${results.length === 1 ? "" : "s"}`
+    : `${results.length} available areas`;
 
   if (!results.length) {
     areaGrid.innerHTML = `
       <div class="empty">
         <div>🔍</div>
         <h3>No matching location found</h3>
-        <p>Try another spelling or search using the Tamil name.</p>
+        <p>
+          Try another spelling or search using the Tamil name.
+        </p>
       </div>
     `;
     return;
@@ -1101,6 +1141,8 @@ function renderAreas(query = "") {
     makeCard(area, index, key)
   ).join("");
 }
+
+/* SEARCH SUGGESTIONS */
 
 function showSuggestions(query) {
   const key = query.trim();
@@ -1113,9 +1155,13 @@ function showSuggestions(query) {
   const output = [];
 
   areas.forEach((area, index) => {
-    if (matches(`${area.area || ""} ${area.areaTamil || ""}`, key)) {
+
+    if (matches(
+      `${area.area || ""} ${area.areaTamil || ""}`,
+      key
+    )) {
       output.push({
-        title: `${area.area || ""} – ${area.areaTamil || ""}`,
+        title: `${area.area || ""}${area.areaTamil ? " – " + area.areaTamil : ""}`,
         description: "📍 Service Area",
         index,
         search: area.area || ""
@@ -1123,25 +1169,28 @@ function showSuggestions(query) {
     }
 
     (area.streets || []).forEach(street => {
+
       if (matches(
         `${street.name || ""} ${street.nameTamil || ""}`,
         key
       )) {
         output.push({
-          title: `${street.name || ""} ${street.nameTamil ? "– " + street.nameTamil : ""}`,
+          title: `${street.name || ""}${street.nameTamil ? " – " + street.nameTamil : ""}`,
           description: `🛣️ Street in ${area.area || ""}`,
           index,
-          search: street.name || ""
+          search: area.area || ""
         });
       }
+
     });
+
   });
 
   if (!output.length) {
     suggestions.innerHTML = `
       <div class="suggestion">
         <strong>No suggestions found</strong>
-        <small>Try a different spelling.</small>
+        <small>Try a different spelling or Tamil search.</small>
       </div>
     `;
   } else {
@@ -1156,6 +1205,8 @@ function showSuggestions(query) {
   suggestions.style.display = "block";
 }
 
+/* SEARCH INPUT */
+
 searchInput.addEventListener("input", () => {
   const query = searchInput.value.trim();
 
@@ -1165,8 +1216,11 @@ searchInput.addEventListener("input", () => {
   showSuggestions(query);
 });
 
+/* SELECT SUGGESTION */
+
 suggestions.addEventListener("click", event => {
   const item = event.target.closest("[data-index]");
+
   if (!item) return;
 
   const index = Number(item.dataset.index);
@@ -1184,6 +1238,7 @@ suggestions.addEventListener("click", event => {
 
   if (card) {
     card.classList.add("open");
+
     card.querySelector(".area-toggle")
       .setAttribute("aria-expanded", "true");
 
@@ -1194,8 +1249,11 @@ suggestions.addEventListener("click", event => {
   }
 });
 
+/* EXPAND AND COLLAPSE AREA CARDS */
+
 areaGrid.addEventListener("click", event => {
   const button = event.target.closest(".area-toggle");
+
   if (!button) return;
 
   const card = button.closest(".area-card");
@@ -1204,24 +1262,33 @@ areaGrid.addEventListener("click", event => {
   button.setAttribute("aria-expanded", String(isOpen));
 });
 
+/* FILTER */
+
 filterSelect.addEventListener("change", () => {
   renderAreas(searchInput.value);
 });
+
+/* CLEAR SEARCH */
 
 clearBtn.addEventListener("click", () => {
   searchInput.value = "";
   clearBtn.style.display = "none";
   suggestions.style.display = "none";
   filterSelect.value = "all";
+
   renderAreas();
   searchInput.focus();
 });
+
+/* CLOSE SUGGESTIONS OUTSIDE SEARCH */
 
 document.addEventListener("click", event => {
   if (!event.target.closest(".search-section")) {
     suggestions.style.display = "none";
   }
 });
+
+/* INITIAL DISPLAY */
 
 renderAreas();
 </script>
