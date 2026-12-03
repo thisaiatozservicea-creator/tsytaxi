@@ -1794,5 +1794,10 @@ function safeErrorText(value){
   }, true);
 })();
 </script>
+<script>
+if (sessionStorage.getItem("tsy_entered_via_index") !== "yes") {
+    window.location.replace("/index.html");
+}
+</script>
 </body>
 </html>
